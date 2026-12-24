@@ -148,7 +148,7 @@ if CLIENT then
         surface.DrawTexturedRect(x + (width - w) * 0.5, y + (height - w * 0.5) * 0.5, w, w * 0.5)
     end
 
-    local SPIN_SPEED = 1200 -- degrees/sec (retail minigun_spin_loop: 360 deg in 9f @ 30fps)
+    local SPIN_SPEED = 1200
     local SPOOL_UP = 6.0
     local SPOOL_DOWN = 1.0
 

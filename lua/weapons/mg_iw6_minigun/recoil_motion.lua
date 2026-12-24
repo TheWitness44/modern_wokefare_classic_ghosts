@@ -1,6 +1,5 @@
 AddCSLuaFile()
 
--- Ghosts viewmodel_minigun_recoil (iw6_minigun_mp, 255 rounds).
 local function key(x, y, z, pitch, yaw, roll)
     return {Pos = Vector(x, y, z), Angles = Angle(pitch, yaw, roll)}
 end
