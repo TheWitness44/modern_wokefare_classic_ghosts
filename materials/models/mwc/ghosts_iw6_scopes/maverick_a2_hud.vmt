@@ -1,0 +1,8 @@
+// Ghosts m/mtl_weapon_rm22_sniperscreen: the A2 scope's ADS HUD, drawn as the scope's reticle (additive)
+"UnlitGeneric"
+{
+    "$basetexture" "models/mwc/ghosts_iw6_scopes/maverick_a2_hud"
+    "$additive" "1"
+    "$ignorez" "1"
+    "$nocull" "1"
+}

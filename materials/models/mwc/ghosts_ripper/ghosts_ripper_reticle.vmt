@@ -1,0 +1,10 @@
+// Original Ghosts ring, reduced to match its size relative to the ASLT window.
+// Raise it 0.35 CoD units within the glass; mg_ripper keeps the iron-sight aim height.
+// The VTF clamps both UV axes so this transform cannot tile extra aiming rings.
+"UnlitGeneric"
+{
+    "$basetexture" "models/mwc/ghosts_ripper/ghosts_ripper_reticle"
+    "$basetexturetransform" "center .5 .5 scale 4 4 rotate 0 translate 0 .513333"
+    "$additive" "1"
+    "$nocull" "1"
+}

@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+    "$basetexture" "models/mwc/ghosts_cqt/ghosts_cqt_glass"
+    "$model" "1"
+    "$translucent" "1"
+    "$nocull" "1"
+}

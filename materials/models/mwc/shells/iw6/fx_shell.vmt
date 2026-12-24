@@ -1,0 +1,12 @@
+"VertexLitGeneric"
+{
+    "$basetexture" "models/mwc/shells/iw6/fx_shell_col"
+    "$bumpmap" "models/mwc/shells/iw6/fx_shell_nml"
+    "$phong" "1"
+    "$phongboost" "1.5"
+    "$phongexponent" "32"
+    "$phongtint" "[0.401 0.352 0.240]"
+    "$phongfresnelranges" "[0.6 0.8 1]"
+    "$envmap" "env_cubemap"
+    "$envmaptint" "[0.060 0.053 0.036]"
+}

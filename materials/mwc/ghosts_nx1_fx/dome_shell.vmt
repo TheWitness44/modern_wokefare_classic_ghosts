@@ -1,0 +1,9 @@
+"UnlitGeneric"
+{
+    "$basetexture" "mwc/ghosts_nx1_fx/shockwave_ring"
+    "$vertexcolor" "1"
+    "$vertexalpha" "1"
+    "$additive" "1"
+    "$translucent" "1"
+    "$nocull" "1"
+}

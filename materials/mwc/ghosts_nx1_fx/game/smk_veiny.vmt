@@ -1,0 +1,8 @@
+"UnlitGeneric"
+{
+	"$basetexture" "mwc/ghosts_nx1_fx/game/smk_veiny"
+	"$translucent" "1"
+	"$vertexcolor" "1"
+	"$vertexalpha" "1"
+	"$nocull" "1"
+}

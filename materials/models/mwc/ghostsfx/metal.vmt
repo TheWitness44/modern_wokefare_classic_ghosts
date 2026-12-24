@@ -1,0 +1,7 @@
+"VertexLitGeneric"
+{
+"$basetexture" "models/mwc/ghostsfx/metal"
+"$phong" "1"
+"$phongboost" "0.3"
+"$phongexponent" "20"
+}

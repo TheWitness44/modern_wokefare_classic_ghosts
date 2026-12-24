@@ -1,0 +1,13 @@
+// Native dark glass with colored environment reflections, not the specular atlas painted on the lens. Alpha-blended
+// (cltrans) like Ghosts' own, so the eyepiece reads as glass rather than a solid disc.
+// The mesh supplies the dome normals; a separate RGB envmap mask cannot be combined with $bumpmap.
+"VertexLitGeneric"
+{
+    "$basetexture" "models/mwc/ghosts_shared/weapon_l115a3_scope_col_glass"
+    "$model" "1"
+    "$nocull" "1"
+    "$translucent" "1"
+    "$envmap" "env_cubemap"
+    "$envmapmask" "models/mwc/ghosts_shared/l115_scope_glass_spec"
+    "$envmaptint" "[1 1 1]"
+}

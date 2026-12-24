@@ -1,0 +1,8 @@
+// Ghosts m/mtl_weapon_thermal_scope_scanlines_iw6: the lines are drawn by the screen material
+// (mc_mtl_weapon_thermal_scope_screen_iw6, $texture2), so this disc stays hidden.
+"UnlitGeneric"
+{
+    "$basetexture" "color/white"
+    "$model" "1"
+    "$no_draw" "1"
+}

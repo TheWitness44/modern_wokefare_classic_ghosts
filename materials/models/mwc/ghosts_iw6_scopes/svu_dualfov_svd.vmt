@@ -1,0 +1,7 @@
+// Ghosts dual-FOV scene surface is not the physical lens. MWBase renders ADS separately.
+"UnlitGeneric"
+{
+    "$basetexture" "color/white"
+    "$model" "1"
+    "$no_draw" "1"
+}

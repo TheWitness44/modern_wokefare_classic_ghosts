@@ -1,0 +1,11 @@
+"VertexLitGeneric"
+{
+    "$basetexture" "models/mwc/ghosts_venomx/alien_spider_egg_reload"
+    "$bumpmap" "models/mwc/ghosts_venomx/alien_spider_egg_reload_normal"
+    "$selfillum" "1"
+    "$selfillumtint" "[2.3 1.9 1.0]"
+    "$phong" "1"
+    "$phongboost" "0.6"
+    "$phongexponent" "28"
+    "$phongfresnelranges" "[0.2 0.5 1]"
+}

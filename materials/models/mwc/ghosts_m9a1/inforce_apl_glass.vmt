@@ -1,0 +1,8 @@
+"VertexLitGeneric"
+{
+    "$basetexture" "models/mwc/ghosts_m9a1/inforce_apl_glass"
+    "$translucent" "1"
+    "$envmap" "env_cubemap"
+    "$envmaptint" "[0.08 0.08 0.08]"
+    "$nocull" "1"
+}

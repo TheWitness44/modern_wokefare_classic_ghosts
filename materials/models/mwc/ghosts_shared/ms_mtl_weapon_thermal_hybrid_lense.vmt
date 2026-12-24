@@ -1,0 +1,12 @@
+// Ghosts ms/mtl_weapon_thermal_hybrid_lense: dark glass with its coloured specular atlas as the reflection mask
+// (the L115 lens treatment; an RGB env mask cannot be combined with a bump map, and the lens normal is identity).
+"VertexLitGeneric"
+{
+    "$basetexture" "models/mwc/ghosts_shared/weapon_thermal_hybrid_lense_col_glass"
+    "$model" "1"
+    "$nocull" "1"
+    "$translucent" "1"
+    "$envmap" "env_cubemap"
+    "$envmapmask" "models/mwc/ghosts_shared/thermal_lens_spec"
+    "$envmaptint" "[0.65 0.65 0.65]"
+}

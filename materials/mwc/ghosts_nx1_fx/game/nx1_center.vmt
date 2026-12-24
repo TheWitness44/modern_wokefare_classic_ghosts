@@ -1,0 +1,8 @@
+"UnlitGeneric"
+{
+	"$basetexture" "mwc/ghosts_nx1_fx/game/nx1_center"
+	"$additive" "1"
+	"$vertexcolor" "1"
+	"$vertexalpha" "1"
+	"$nocull" "1"
+}

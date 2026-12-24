@@ -1,0 +1,10 @@
+// Ghosts ms/mtl_weapon_reflex_vmr_lense: the VMR's tinted reflex glass
+"VertexLitGeneric"
+{
+    "$basetexture" "models/mwc/ghosts_shared/weapon_reflex_vmr_lense_col"
+    "$model" "1"
+    "$nocull" "1"
+    "$translucent" "1"
+    "$envmap" "env_cubemap"
+    "$envmaptint" "[0.15 0.15 0.15]"
+}

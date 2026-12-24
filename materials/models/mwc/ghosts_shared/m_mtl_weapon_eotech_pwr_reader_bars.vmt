@@ -1,0 +1,17 @@
+// Ghosts holo range bars: the mesh maps the empty band above row 1; lua/autorun/mwc_ghosts_eotech_range.lua
+// slides the atlas down one 16 px row (1/32 V) per block shown.
+"UnlitGeneric"
+{
+    "$basetexture" "models/mwc/ghosts_shared/weapon_eotech_pwr_reader_bars_col"
+    "$basetexturetransform" "center 0 0 scale 1 1 rotate 0 translate 0 0"
+    "$model" "1"
+    "$nocull" "1"
+    "$additive" "1"
+
+    "Proxies"
+    {
+        "MWCGhostsEotechRange"
+        {
+        }
+    }
+}

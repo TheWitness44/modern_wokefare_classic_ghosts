@@ -1,0 +1,8 @@
+// Ghosts dual-FOV scene surface is not the physical lens. mwc_thermal renders ADS separately; at hip the
+// thermal shows glass like every other 3x+ optic.
+"UnlitGeneric"
+{
+    "$basetexture" "color/white"
+    "$model" "1"
+    "$no_draw" "1"
+}

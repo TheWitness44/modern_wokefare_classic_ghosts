@@ -1,0 +1,6 @@
+"UnlitGeneric"
+{
+    "$basetexture" "models/mwc/ghosts_panzerfaust3/panzerfaust3_reticle"
+    "$translucent" "1"
+    "$nocull" "1"
+}

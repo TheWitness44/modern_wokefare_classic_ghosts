@@ -1,0 +1,8 @@
+"VertexLitGeneric"
+{
+    "$basetexture" "models/mwc/ghosts_fp6/fabarm_fp6_alpha_iw6"
+    "$bumpmap" "models/mwc/ghosts_fp6/fabarm_fp6_alpha_iw6_normal"
+    "$alphatest" "1"
+    "$alphatestreference" "0.5"
+    "$nocull" "1"
+}

@@ -1,0 +1,10 @@
+"VertexLitGeneric"
+{
+    "$basetexture" "models/mwc/ghosts_shared/weapon_reflex_reddot_col"
+    "$model" "1"
+    "$nocull" "1"
+    "$bumpmap" "models/mwc/ghosts_shared/weapon_reflex_reddot_nml"
+    "$phong" "1"
+    "$phongboost" "0.5"
+    "$phongexponent" "24"
+}

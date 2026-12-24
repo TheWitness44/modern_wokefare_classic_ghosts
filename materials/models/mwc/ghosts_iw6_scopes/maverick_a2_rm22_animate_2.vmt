@@ -1,0 +1,17 @@
+// Ghosts m/mtl_weapon_rm22_animate_2 (m_unlit_add_lin): screen scanlines, uvAnimParms (0, 1) = V 1/s
+"UnlitGeneric"
+{
+    "$basetexture" "models/mwc/ghosts_iw6_scopes/maverick_a2_rm22_animate_2"
+    "$model" "1"
+    "$additive" "1"
+    "$nocull" "1"
+    "Proxies"
+    {
+        "TextureScroll"
+        {
+            "texturescrollvar" "$basetexturetransform"
+            "texturescrollrate" "1"
+            "texturescrollangle" "90"
+        }
+    }
+}

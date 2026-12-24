@@ -1,0 +1,14 @@
+"VertexLitGeneric"
+{
+    "$basetexture" "models/mwc/iw6_camos/gold"
+    "$bumpmap" "models/mwc/ghosts_pdw/vbr_iw6gold_nml"
+    "$phong" "1"
+    "$phongexponenttexture" "models/mwc/iw6_camos/gold_spec"
+    "$phongboost" "3.5"
+    "$phongalbedotint" "1"
+    "$phongtint" "[1.000 0.840 0.465]"
+    "$phongfresnelranges" "[0.5 0.8 1]"
+    "$envmap" "env_cubemap"
+    "$normalmapalphaenvmapmask" "1"
+    "$envmaptint" "[0.75 0.60 0.25]"
+}

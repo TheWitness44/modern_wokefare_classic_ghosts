@@ -1,0 +1,18 @@
+"UnlitGeneric"
+{
+    // mtl_weapon_cortex_launcher_energy: additive, colorTint (1,1,1,1), uvAnimParms (-10,0,0,0)
+    "$basetexture" "models/mwc/ghosts_nx1/cortex_launcher_energy"
+    "$color2" "[1 1 1]"
+    "$additive" "1"
+    "$nocull" "1"
+
+    "Proxies"
+    {
+        "TextureScroll"
+        {
+            "texturescrollvar" "$basetexturetransform"
+            "texturescrollrate" "10"
+            "texturescrollangle" "180"
+        }
+    }
+}

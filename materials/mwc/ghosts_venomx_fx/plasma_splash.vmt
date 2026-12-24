@@ -1,0 +1,9 @@
+"UnlitGeneric"
+{
+    "$basetexture" "mwc/ghosts_venomx_fx/plasma_splash"
+    "$additive" "1"
+    "$translucent" "1"
+    "$vertexcolor" "1"
+    "$vertexalpha" "1"
+    "$nocull" "1"
+}

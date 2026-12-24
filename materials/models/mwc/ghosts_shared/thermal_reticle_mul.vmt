@@ -1,0 +1,8 @@
+// Ghosts scope_reticle_thermal as its engine uses it (m_blur_scene_scope colorMap): the scene is multiplied by it.
+// White passes the thermal image, black is the vignette, the red crosshair tints the scene red.
+"Modulate"
+{
+    "$basetexture" "models/mwc/ghosts_shared/thermal_reticle_mul"
+    "$ignorez" "1"
+    "$nocull" "1"
+}

@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+    "$basetexture" "models/mwc/ghosts_venomx/anti_alien_gun01_fluid"
+    "$color2" "[1.35 1.75 0.9]"
+    "$translucent" "1"
+    "$nocull" "1"
+}

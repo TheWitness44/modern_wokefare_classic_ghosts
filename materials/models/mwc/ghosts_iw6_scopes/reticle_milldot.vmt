@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+    "$basetexture" "models/mwc/ghosts_iw6_scopes/reticle_milldot"
+    "$translucent" "1"
+    "$ignorez" "1"
+    "$nocull" "1"
+}

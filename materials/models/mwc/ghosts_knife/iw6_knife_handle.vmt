@@ -1,0 +1,10 @@
+"VertexLitGeneric"
+{
+    "$basetexture" "models/mwc/quick_knife/quick_knife"
+    "$bumpmap" "models/mwc/quick_knife/quick_knife_normal"
+    "$phong" "1"
+    "$phongboost" "0.4"
+    "$phongexponent" "15"
+    "$phongfresnelranges" "[0.1 0.3 0.6]"
+    "$nocull" "1"
+}

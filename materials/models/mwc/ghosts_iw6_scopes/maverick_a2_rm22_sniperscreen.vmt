@@ -1,0 +1,10 @@
+"VertexLitGeneric"
+{
+    "$basetexture" "models/mwc/ghosts_iw6_scopes/maverick_a2_rm22_sniperscreen"
+    "$model" "1"
+    "$translucent" "1"
+    "$alpha" "0.28"
+    "$envmap" "env_cubemap"
+    "$envmaptint" "[0.35 0.38 0.42]"
+    "$nocull" "1"
+}

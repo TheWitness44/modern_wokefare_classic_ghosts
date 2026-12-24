@@ -1,0 +1,6 @@
+"UnlitGeneric"
+{
+    "$basetexture" "models/mwc/ghosts_shared/weapon_pwr_reader_col"
+    "$model" "1"
+    "$nocull" "1"
+}

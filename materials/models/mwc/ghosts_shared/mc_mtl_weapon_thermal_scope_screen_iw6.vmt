@@ -1,0 +1,22 @@
+// Ghosts mc/mtl_weapon_thermal_scope_screen_iw6 (unlit, replace) with m/mtl_weapon_thermal_scope_scanlines_iw6 folded
+// in as $texture2. Ghosts adds the lines in linear light and exposes the sum; the two textures carry that as a product
+// (CoDTools/ghosts_optics_plan_20260930/build_thermal_screen.py, matched to Ghosts footage). The lines scroll 4 of
+// their repeats a second (uvAnimParms 0 4); the scanline disc maps 2.543x the screen's UV.
+"UnlitTwoTexture"
+{
+    "$basetexture" "models/mwc/ghosts_shared/weapon_thermal_scope_screen_iw6_col"
+    "$texture2" "models/mwc/ghosts_shared/thermal_screen_scanlines_iw6_mod"
+    "$model" "1"
+    "$nocull" "1"
+
+    "Proxies"
+    {
+        "TextureScroll"
+        {
+            "texturescrollvar" "$texture2transform"
+            "texturescrollrate" "4"
+            "texturescrollangle" "90"
+            "texturescale" "2.543"
+        }
+    }
+}

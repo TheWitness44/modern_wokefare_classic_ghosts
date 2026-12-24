@@ -1,0 +1,14 @@
+// Ripper flip-sight glass (mtl_weapon_evopro_scopescreen): clear-ish glass with the green frame and range marks
+// that picks up a green hue from bright surroundings: env_cubemap in greyscale, tinted green, masked by the
+// specular map's grid and lines (ghosts_ripper_screen_mask).
+// The mesh already has front/back surfaces with different UVs. Cull the reverse
+// face so its shifted scale cannot overlay duplicate numbers above the aim point.
+"UnlitGeneric"
+{
+    "$basetexture" "models/mwc/ghosts_ripper/ghosts_ripper_screen"
+    "$translucent" "1"
+    "$envmap" "env_cubemap"
+    "$envmapmask" "models/mwc/ghosts_ripper/ghosts_ripper_screen_mask"
+    "$envmaptint" "[0.2 0.6 0.16]"
+    "$envmapsaturation" "0"
+}

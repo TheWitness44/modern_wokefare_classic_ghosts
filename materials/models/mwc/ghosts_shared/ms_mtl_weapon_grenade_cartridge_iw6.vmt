@@ -1,0 +1,10 @@
+"VertexLitGeneric"
+{
+    "$basetexture" "models/mwc/ghosts_shared/mtl_weapon_grenade_cartridge_col"
+    "$model" "1"
+    "$nocull" "1"
+    "$bumpmap" "models/mwc/ghosts_shared/mtl_weapon_grenade_cartridge_nml"
+    "$phong" "1"
+    "$phongboost" "0.5"
+    "$phongexponent" "24"
+}

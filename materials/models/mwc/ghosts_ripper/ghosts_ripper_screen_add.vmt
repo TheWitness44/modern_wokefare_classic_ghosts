@@ -1,0 +1,14 @@
+// Ripper mode labels (mtl_weapon_evopro_scope_add): "SMG" and "ASLT" sit on back-to-back quads of the
+// flipping plate, so this stays single-sided -- culling is what swaps the label when the plate turns over.
+// Like the glass, the strip catches a faint green reflection of bright surroundings.
+// Each label sits only 0.0033 units off the scope plate between them (drawn double-sided), which z-fought;
+// $decal adds the depth bias Ghosts' no-depth-write label techset relied on.
+"UnlitGeneric"
+{
+    "$basetexture" "models/mwc/ghosts_ripper/ghosts_ripper_screen_add"
+    "$additive" "1"
+    "$decal" "1"
+    "$envmap" "env_cubemap"
+    "$envmaptint" "[0.08 0.24 0.065]"
+    "$envmapsaturation" "0"
+}

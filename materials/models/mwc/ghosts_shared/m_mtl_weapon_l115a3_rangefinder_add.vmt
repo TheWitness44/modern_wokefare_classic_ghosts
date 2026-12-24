@@ -1,0 +1,8 @@
+// Ghosts unlit LCD backing colorTint, gamma-encoded for Source modulation; preserve replacement blending for the dark digits.
+"UnlitGeneric"
+{
+    "$basetexture" "models/mwc/ghosts_shared/weapon_l115a3_rangefinder_col"
+    "$model" "1"
+    "$nocull" "1"
+    "$color2" "[0.522732 0.645603 0.186617]"
+}

@@ -1,0 +1,8 @@
+"VertexLitGeneric"
+{
+    "$basetexture" "models/mwc/ghosts_panzerfaust3/panzerfaust3_alpha"
+    "$bumpmap" "models/mwc/ghosts_panzerfaust3/panzerfaust3_normal"
+    "$alphatest" "1"
+    "$alphatestreference" "0.5"
+    "$nocull" "1"
+}
