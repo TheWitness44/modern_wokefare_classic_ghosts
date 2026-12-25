@@ -35,7 +35,7 @@ function ATTACHMENT:PostProcess(weapon)
     BaseClass.PostProcess(self, weapon)
     local secondary = weapon.Secondary
     secondary.Bullet = nil
-    secondary.Projectile = {Class = "mg_ghosts_gl_grenade", Speed = SPEED, ArmTime = ARM_DISTANCE / SPEED}
+    secondary.Projectile = {Class = "mwc_ghosts_gl_grenade", Speed = SPEED, ArmTime = ARM_DISTANCE / SPEED}
     secondary.Cone = {Hip = 0, Increase = 0, Max = 0}
     local gunKick = table.Copy(weapon.Recoil.GunKick)
     secondary.Recoil = {ViewKick = table.Copy(VIEW_KICK), GunKick = gunKick, Shake = SHAKE}

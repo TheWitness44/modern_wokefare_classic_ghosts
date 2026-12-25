@@ -4,7 +4,7 @@ att.Name = "Gas Block Modification"
 att.Description = "Allows for the weapon to fire while above water."
 att.Icon = Material("mwc/icons/ghosts_shared/chrome_lined_360.png")
 
-local getBase = _G.GetAttachmentBaseClass
+local getBase = _G.MWC_GetAttachmentBaseClass
 local BaseClass = getBase and getBase(att.Base) or nil
 
 function att:Stats(weapon)

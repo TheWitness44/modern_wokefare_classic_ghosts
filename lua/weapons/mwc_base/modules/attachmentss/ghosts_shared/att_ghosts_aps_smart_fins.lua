@@ -7,7 +7,7 @@ att.RequiresAttachment = "att_ghosts_aps_gasblock"
 
 local ADS_SPEED = 0.85
 
-local getBase = _G.GetAttachmentBaseClass
+local getBase = _G.MWC_GetAttachmentBaseClass
 local BaseClass = getBase and getBase(att.Base) or nil
 
 function att:Stats(weapon)

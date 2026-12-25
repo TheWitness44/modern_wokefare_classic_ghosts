@@ -10,7 +10,7 @@ local LAND_SPEED = 420 * 39.37
 local FIRE_RATE = 0.8
 local PENETRATION = 2.5
 
-local getBase = _G.GetAttachmentBaseClass
+local getBase = _G.MWC_GetAttachmentBaseClass
 local BaseClass = getBase and getBase(att.Base) or nil
 
 function att:Stats(weapon)

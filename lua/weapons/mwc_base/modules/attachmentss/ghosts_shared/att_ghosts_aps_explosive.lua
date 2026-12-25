@@ -20,7 +20,7 @@ local ADS_SPEED = 0.85
 local FIRE_RATE = 0.5
 local CLIP_SIZE = 10
 
-local getBase = _G.GetAttachmentBaseClass
+local getBase = _G.MWC_GetAttachmentBaseClass
 local BaseClass = getBase and getBase(att.Base) or nil
 
 function att:Stats(weapon)

@@ -22,7 +22,7 @@ function ATTACHMENT:Stats(weapon)
     weapon.Primary.BurstRounds = 1
     weapon.Primary.BurstDelay = 0
     weapon.Projectile = {
-        Class = "mg_ghosts_gl_grenade",
+        Class = "mwc_ghosts_gl_grenade",
         Speed = 2400,
         ArmTime = 375 / 2400
     }
