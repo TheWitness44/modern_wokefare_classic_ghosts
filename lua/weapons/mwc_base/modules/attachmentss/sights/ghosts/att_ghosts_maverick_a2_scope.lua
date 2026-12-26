@@ -35,6 +35,12 @@ if SERVER then return end
 
 local HIDDEN, SHOWN = Vector(0, 0, 0), Vector(1, 1, 1)
 
+function ATTACHMENT:DrawLensView()
+    if MWC_GhostsOutline and MWC_GhostsOutline.Draw then
+        MWC_GhostsOutline.Draw()
+    end
+end
+
 function ATTACHMENT:Render(weapon, model, flags)
     local mdl = self.m_Model
     if IsValid(mdl) then

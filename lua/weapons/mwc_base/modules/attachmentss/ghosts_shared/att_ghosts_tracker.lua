@@ -227,6 +227,99 @@ function ATT:PreWorldModelRender(weapon, tpModel)
     tpModel:SetupBones()
 end
 
+local OUTLINE_COLOR = Color(255, 40, 40)
+local OUTLINE_CFG = {
+    RangeSqr = 6000 * 6000,
+    Width = 2,
+    Draws = 2,
+    AdsThreshold = 0.5,
+    Refresh = 0.25,
+    LensDepth = 22
+}
+local qTL, qTR, qBR, qBL = Vector(), Vector(), Vector(), Vector()
+local maskMat = CreateMaterial("mwc_ghosts_tracker_mask", "UnlitGeneric", {
+    ["$basetexture"] = "color/black",
+    ["$nocull"] = "1"
+})
+local copyMat = Material("pp/copy")
+local addMat = Material("pp/add")
+local targets = {}
+local nextRefresh = 0
+local glowFrame = -1
+local glow
+
+local function glowTarget()
+    local w, h = ScrW(), ScrH()
+    if not glow or glow.W ~= w or glow.H ~= h then
+        glow = {W = w, H = h, Texture = GetRenderTarget("mwc_ghosts_tracker_outline_" .. w .. "x" .. h, w, h)}
+    end
+    return glow.Texture
+end
+
+local function drawGlowQuad()
+    if glowFrame ~= FrameNumber() then return end
+    addMat:SetTexture("$basetexture", glowTarget())
+    render.SetMaterial(addMat)
+    for _ = 1, OUTLINE_CFG.Draws do render.DrawScreenQuad() end
+end
+
+MWC_GhostsOutline = MWC_GhostsOutline or {}
+MWC_GhostsOutline.Draw = drawGlowQuad
+
+local function projectLensCorner(out, ex, ey, ez, mat, ly, lz)
+    local x = mat:GetField(1, 4) + mat:GetField(1, 2) * ly + mat:GetField(1, 3) * lz
+    local y = mat:GetField(2, 4) + mat:GetField(2, 2) * ly + mat:GetField(2, 3) * lz
+    local z = mat:GetField(3, 4) + mat:GetField(3, 2) * ly + mat:GetField(3, 3) * lz
+    local dx, dy, dz = x - ex, y - ey, z - ez
+    local len = math.sqrt(dx * dx + dy * dy + dz * dz)
+    local scale = len > 0.001 and (OUTLINE_CFG.LensDepth / len) or 1
+    out:SetUnpacked(ex + dx * scale, ey + dy * scale, ez + dz * scale)
+end
+
+local function drawTrackerWindow(model)
+    if glowFrame ~= FrameNumber() or render.GetRenderTarget() ~= nil then return end
+    local bone = model.m_GhostsLensBone
+    if bone == nil then
+        bone = model:LookupBone("tag_lense") or -1
+        model.m_GhostsLensBone = bone
+    end
+    if bone < 0 then return end
+    local mat = model:GetBoneMatrix(bone)
+    if not mat then return end
+
+    local eye = EyePos()
+    local ex, ey, ez = eye.x, eye.y, eye.z
+    projectLensCorner(qTL, ex, ey, ez, mat, -0.4307, 0.6242)
+    projectLensCorner(qTR, ex, ey, ez, mat, 0.4306, 0.6242)
+    projectLensCorner(qBR, ex, ey, ez, mat, 0.4306, -0.6576)
+    projectLensCorner(qBL, ex, ey, ez, mat, -0.4307, -0.6576)
+
+    ProtectedCall(function()
+        render.ClearStencil()
+        render.SetStencilWriteMask(0xFF)
+        render.SetStencilTestMask(0xFF)
+        render.SetStencilReferenceValue(MWC_STENCIL_REFVALUE + 1)
+        render.SetStencilCompareFunction(STENCIL_ALWAYS)
+        render.SetStencilPassOperation(STENCIL_REPLACE)
+        render.SetStencilFailOperation(STENCIL_KEEP)
+        render.SetStencilZFailOperation(STENCIL_KEEP)
+        render.SetStencilEnable(true)
+        render.OverrideColorWriteEnable(true, false)
+        render.OverrideDepthEnable(true, false)
+        render.SetMaterial(maskMat)
+        render.DrawQuad(qTL, qTR, qBR, qBL)
+        render.OverrideDepthEnable(false, false)
+        render.OverrideColorWriteEnable(false, false)
+        render.SetStencilCompareFunction(STENCIL_EQUAL)
+        render.SetStencilPassOperation(STENCIL_KEEP)
+        drawGlowQuad()
+    end)
+    render.OverrideDepthEnable(false, false)
+    render.OverrideColorWriteEnable(false, false)
+    render.SetStencilEnable(false)
+    render.ClearStencil()
+end
+
 function ATTACHMENT:Render(weapon)
     local model = self.m_Model
     if not IsValid(model) then return end
@@ -236,20 +329,29 @@ function ATTACHMENT:Render(weapon)
     if lensGroup >= 0 and model:GetBodygroup(lensGroup) ~= 0 then model:SetBodygroup(lensGroup, 0) end
     model:SetupBones()
     model:DrawModel()
+    drawTrackerWindow(model)
 end
-
-local OUTLINE = Color(255, 40, 40)
-local RANGE_SQR = 6000 * 6000
 
 local function outlinesAimed(ply)
     local weapon = ply:GetActiveWeapon()
     if not IsValid(weapon) or not weapon.GetAttachmentInUseForSlot or not weapon.m_CustomizationInUse then return false end
-    if not weapon.GetAimDelta or weapon:GetAimDelta() < 0.95 or weapon:GetAimMode() ~= 0 then return false end
-    for slot in pairs(weapon.m_CustomizationInUse) do
-        local sight = weapon:GetAttachmentInUseForSlot(slot)
-        if sight and sight.OutlineEnemies then return true end
+    if CurTime() < ply:GetNWFloat("MW19_EMPEffect", 0) then return false end
+    local sight = weapon.GetSight and weapon:GetSight()
+    if not (sight and sight.OutlineEnemies) then
+        sight = nil
+        for slot in pairs(weapon.m_CustomizationInUse) do
+            local att = weapon:GetAttachmentInUseForSlot(slot)
+            if att and att.OutlineEnemies then
+                sight = att
+                break
+            end
+        end
     end
-    return false
+    if not sight then return false end
+    if sight.Optic ~= nil then
+        return mwc_scopes.IsLensOpen(weapon, sight)
+    end
+    return weapon.GetAimDelta ~= nil and weapon:GetAimDelta() >= OUTLINE_CFG.AdsThreshold and weapon:GetAimMode() == 0
 end
 
 local ALLIES = {npc_citizen = true, npc_alyx = true, npc_barney = true, npc_monk = true, npc_vortigaunt = true,
@@ -258,21 +360,92 @@ local ALLIES = {npc_citizen = true, npc_alyx = true, npc_barney = true, npc_monk
 local function hostile(ent, ply)
     if ent == ply or ent:Health() <= 0 then return false end
     if ent:IsPlayer() then
-        return not (GAMEMODE.TeamBased and ent:Team() == ply:Team())
+        return ent:Alive() and not (GAMEMODE.TeamBased and ent:Team() == ply:Team())
     end
     return not ALLIES[ent:GetClass()]
 end
 
-hook.Add("PreDrawHalos", "mwc_ghosts_tracker_outlines", function()
-    local ply = LocalPlayer()
-    if not IsValid(ply) or not outlinesAimed(ply) then return end
-    local eye = ply:EyePos()
-    local targets = {}
-    for _, ent in ents.Iterator() do
-        if IsValid(ent) and (ent:IsNPC() or ent:IsPlayer() or ent:IsNextBot()) and not ent:IsDormant()
-            and ent:GetPos():DistToSqr(eye) < RANGE_SQR and hostile(ent, ply) then
-            targets[#targets + 1] = ent
+local function refreshTargets(ply)
+    local now = RealTime()
+    if now >= nextRefresh then
+        nextRefresh = now + OUTLINE_CFG.Refresh
+        table.Empty(targets)
+        local eye = ply:EyePos()
+        for _, ent in ents.Iterator() do
+            if IsValid(ent) and (ent:IsNPC() or ent:IsPlayer() or ent:IsNextBot()) and not ent:IsDormant()
+                and ent:GetPos():DistToSqr(eye) < OUTLINE_CFG.RangeSqr and hostile(ent, ply) then
+                targets[#targets + 1] = ent
+            end
         end
     end
-    if #targets > 0 then halo.Add(targets, OUTLINE, 2, 2, 1, true, false) end
+    for i = #targets, 1, -1 do
+        local ent = targets[i]
+        if not IsValid(ent) or ent:IsDormant() or ent:Health() <= 0 then table.remove(targets, i) end
+    end
+end
+
+local function renderGlow()
+    local scene = render.GetRenderTarget()
+    local store = render.GetScreenEffectTexture(0)
+    local texture = glowTarget()
+    render.CopyRenderTargetToTexture(store)
+    render.Clear(0, 0, 0, 255, false, true)
+    render.UpdateRefractTexture()
+    cam.Start3D()
+        render.SetStencilEnable(true)
+        render.SuppressEngineLighting(true)
+        render.SetStencilWriteMask(1)
+        render.SetStencilTestMask(1)
+        render.SetStencilReferenceValue(1)
+        render.SetStencilCompareFunction(STENCIL_ALWAYS)
+        render.SetStencilPassOperation(STENCIL_REPLACE)
+        render.SetStencilFailOperation(STENCIL_KEEP)
+        render.SetStencilZFailOperation(STENCIL_KEEP)
+        render.OverrideColorWriteEnable(true, false)
+        render.OverrideDepthEnable(true, false)
+        for i = 1, #targets do
+            local ent = targets[i]
+            if not ent:GetNoDraw() then ent:DrawModel() end
+        end
+        render.OverrideDepthEnable(false, false)
+        render.OverrideColorWriteEnable(false, false)
+        render.SetStencilCompareFunction(STENCIL_EQUAL)
+        render.SetStencilPassOperation(STENCIL_KEEP)
+        cam.Start2D()
+            surface.SetDrawColor(OUTLINE_COLOR)
+            surface.DrawRect(0, 0, ScrW(), ScrH())
+        cam.End2D()
+        render.SuppressEngineLighting(false)
+        render.SetStencilEnable(false)
+    cam.End3D()
+    render.CopyRenderTargetToTexture(texture)
+    render.BlurRenderTarget(texture, OUTLINE_CFG.Width, OUTLINE_CFG.Width, 1)
+    render.SetRenderTarget(scene)
+    render.Clear(0, 0, 0, 255, false, false)
+    copyMat:SetString("$color", "1 1 1")
+    copyMat:SetString("$alpha", "1")
+    copyMat:SetTexture("$basetexture", texture)
+    render.SetMaterial(copyMat)
+    render.SetStencilEnable(true)
+    render.SetStencilCompareFunction(STENCIL_NOTEQUAL)
+    render.DrawScreenQuad()
+    render.SetStencilEnable(false)
+    render.CopyRenderTargetToTexture(texture)
+    copyMat:SetTexture("$basetexture", store)
+    render.SetMaterial(copyMat)
+    render.DrawScreenQuad()
+    render.SetStencilTestMask(0)
+    render.SetStencilWriteMask(0)
+    render.SetStencilReferenceValue(0)
+    render.ClearStencil()
+    glowFrame = FrameNumber()
+end
+
+hook.Remove("PreDrawHalos", "mwc_ghosts_tracker_outlines")
+hook.Add("PostDrawTranslucentRenderables", "mwc_ghosts_tracker_outlines", function(depth, skybox, skybox3d)
+    if depth or skybox or skybox3d or render.GetRenderTarget() ~= nil or glowFrame == FrameNumber() then return end
+    local ply = LocalPlayer()
+    if not IsValid(ply) or not outlinesAimed(ply) then return end
+    refreshTargets(ply)
+    if #targets > 0 then renderGlow() end
 end)
