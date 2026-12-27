@@ -89,6 +89,8 @@ SWEP.ParticleEffects = {
 SWEP.GhostsMuzzleFX = {Class = "smg", ViewAttachment = "muzzle", WorldAttachment = "muzzle"}
 SWEP.Shell = "mwc_shelleject_9mm"
 SWEP.ShellEject = {View = "iw6:fx/shellejects/pistol_view", World = "iw6:fx/shellejects/pistol"}
+SWEP.EjectPoints = {eject = Vector(-0.46, -0.30, 1.30)}
+SWEP.EjectAngles = {eject = Angle(-45, -90, 0)}
 
 SWEP.Zoom = {
     CanHoldBreath = false, IdleSway = 1, FovMultiplier = 65 / 65,

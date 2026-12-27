@@ -88,6 +88,9 @@ SWEP.ShellEject = {
     View = "iw6:vfx/gameplay/shell_eject/ar/vfx_se_ar_view",
     World = "iw6:vfx/gameplay/shell_eject/ar/vfx_se_ar_world"
 }
+SWEP.EjectPoints = {eject = Vector(11.85, -1.8, -0.4)}
+SWEP.EjectAngles = {eject = Angle(70, -90, 0)}
+SWEP.EjectSpeedScale = 0.8
 
 SWEP.Zoom = {
     CanHoldBreath = false, IdleSway = 1, FovMultiplier = 55 / 65,
