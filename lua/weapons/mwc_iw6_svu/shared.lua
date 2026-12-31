@@ -92,8 +92,7 @@ SWEP.UniversalSightMounts = {
     att_ghosts_reflex = {Bone = "tag_red_dot", Position = Vector(), AimPos = Vector(0.0419, -0.2495, -1.7691), AimAng = Angle(0, 0, 0)},
     att_ghosts_eotech = {Bone = "tag_eotech", Position = Vector(), AimPos = Vector(0.0385, 0.1696, -1.6015), AimAng = Angle(0, 0, 0)},
     att_ghosts_acog = {Bone = "tag_acog_2", Position = Vector(), AimPos = Vector(0.0341, 1.6882, -1.5994), AimAng = Angle(0, 0, 0)},
-    att_ghosts_thermal_hybrid = {Bone = "tag_thermal_scope", Position = Vector(), AimPos = Vector(0.0371, 1.1072, -1.5988), AimAng = Angle(0, 0, 0)},
-    att_ghosts_tracker = {Bone = "tag_target_finder", Position = Vector(), AimPos = Vector(0.0347, -1.579, -1.7748), AimAng = Angle(0, 0, 0)}
+    att_ghosts_thermal_hybrid = {Bone = "tag_thermal_scope", Position = Vector(), AimPos = Vector(0.0371, 1.1072, -1.5988), AimAng = Angle(0, 0, 0)}
 }
 
 SWEP.ProceduralMoveBob = true
@@ -156,7 +155,7 @@ end
 
 require("mwc_ghosts_attachments")
 mwc_ghosts_attachments.ConfigureWeapon(SWEP, "iw6", "dmr", {
-    Families = {xmags = true, fmj = true, firetypeburst = true, flashsuppress = true, silencer = true, barrelrange = true, reflex = true, acog = true, eotech = true, thermal = true, firetypeauto = true, barrelbored = true, tracker = true},
+    Families = {xmags = true, fmj = true, firetypeburst = true, flashsuppress = true, silencer = true, barrelrange = true, reflex = true, acog = true, eotech = true, thermal = true, firetypeauto = true, barrelbored = true},
     Mounts = {muzzle = {Bone = "tag_silencer", Position = Vector(), Angles = Angle()}, grip = {Bone = "tag_folding_grip", Position = Vector(), Angles = Angle()}}
 })
 table.insert(SWEP.Customization, {"att_ghosts_scope_lens", "att_ghosts_variable_lens"})

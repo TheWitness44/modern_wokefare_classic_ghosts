@@ -125,7 +125,6 @@ local FRONT_SIGHTS = {
     c_iw6_ripper = {6.85, 0, "j_extension", 2.463045},
     c_ghosts_ripper_t7 = {6.85, 0, "j_extension", 2.463045},
     c_iw6_sc2010 = {14.3469, -0.1277},
-    c_iw6_svu = {8.6433, 0.0123},
     c_iw6_usr = {3.6, 0},
     c_iw6_uts15 = {5.5, 0},
     c_iw6_vepr = {7.2122, -0.0001},

@@ -36,7 +36,7 @@ SWEP.ReloadRechambers = true
 SWEP.EmptyReloadRechambers = true
 
 function SWEP:GetPrimaryDelay()
-    return math.max(1 / 60, 60 / self.Primary.RPM - self:GetAnimLength("Rechamber"))
+    return math.max(1 / 60, weapons.GetStored("mwc_base").GetPrimaryDelay(self) - self:GetAnimLength("Rechamber"))
 end
 SWEP.Firemodes = {
     {Name = "Pump-Action", OnSet = function(self) self.Primary.Automatic = false return "Firemode_Semi" end}
